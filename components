@@ -1,0 +1,211 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+
+function Landing() {
+  const navigate = useNavigate();
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '30px' }}>
+      <div style={{ marginTop: 'auto' }}>
+        <h1>Welcome to PopX</h1>
+        <p className="sub-text">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        </p>
+        
+        <button 
+          className="btn btn-primary" 
+          onClick={() => navigate('/register')}
+        >
+          Create Account
+        </button>
+        
+        <button 
+          className="btn btn-secondary" 
+          onClick={() => navigate('/login')}
+        >
+          Already Registered? Login
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default Landing;
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+function Login() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    // In a real app, validate credentials here
+    navigate('/profile');
+  };
+
+  return (
+    <div style={{ padding: '30px', paddingTop: '40px' }}>
+      <h1>Signin to your PopX account</h1>
+      <p className="sub-text">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+      </p>
+
+      <form onSubmit={handleLogin}>
+        <fieldset className="input-fieldset">
+          <legend>Email Address</legend>
+          <input 
+            type="email" 
+            placeholder="Enter email address" 
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </fieldset>
+
+        <fieldset className="input-fieldset">
+          <legend>Password</legend>
+          <input 
+            type="password" 
+            placeholder="Enter password" 
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </fieldset>
+
+        <button 
+          type="submit" 
+          className={email && password ? "btn btn-primary" : "btn btn-disabled"}
+        >
+          Login
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default Login;
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+
+function Register() {
+  const navigate = useNavigate();
+
+  const handleRegister = (e) => {
+    e.preventDefault();
+    navigate('/profile');
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '30px', paddingTop: '40px' }}>
+      <h1>Create your PopX account</h1>
+
+      <form style={{ flex: 1 }} onSubmit={handleRegister}>
+        <fieldset className="input-fieldset">
+          <legend>Full Name<span className="required">*</span></legend>
+          <input type="text" defaultValue="Marry Doe" required />
+        </fieldset>
+
+        <fieldset className="input-fieldset">
+          <legend>Phone number<span className="required">*</span></legend>
+          <input type="tel" defaultValue="Marry Doe" required />
+        </fieldset>
+
+        <fieldset className="input-fieldset">
+          <legend>Email address<span className="required">*</span></legend>
+          <input type="email" defaultValue="Marry Doe" required />
+        </fieldset>
+
+        <fieldset className="input-fieldset">
+          <legend>Password<span className="required">*</span></legend>
+          <input type="password" defaultValue="Marry Doe" required />
+        </fieldset>
+
+        <fieldset className="input-fieldset">
+          <legend>Company name</legend>
+          <input type="text" defaultValue="Marry Doe" />
+        </fieldset>
+
+        <div style={{ marginBottom: '30px' }}>
+          <p style={{ fontSize: '14px', marginBottom: '10px' }}>
+            Are you an Agency?<span className="required">*</span>
+          </p>
+          <div style={{ display: 'flex', gap: '20px' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '14px' }}>
+              <input type="radio" name="agency" value="yes" defaultChecked style={{ accentColor: '#6c25ff' }} /> Yes
+            </label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '14px' }}>
+              <input type="radio" name="agency" value="no" style={{ accentColor: '#6c25ff' }} /> No
+            </label>
+          </div>
+        </div>
+
+        {/* This wrapper pushes the button to the bottom area */}
+        <div style={{ marginTop: 'auto', paddingBottom: '20px' }}>
+          <button type="submit" className="btn btn-primary">
+            Create Account
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+export default Register;
+import React from 'react';
+
+function Profile() {
+  return (
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      {/* Header Bar */}
+      <div style={{ padding: '20px 15px', backgroundColor: '#ffffff', borderBottom: '1px solid #f0f0f0' }}>
+        <h2 style={{ margin: 0, fontSize: '18px', fontWeight: '500' }}>Account Settings</h2>
+      </div>
+
+      {/* Profile Details */}
+      <div style={{ padding: '30px 15px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '20px' }}>
+          {/* Avatar Container */}
+          <div style={{ position: 'relative', width: '70px', height: '70px' }}>
+            <img 
+              src="https://i.pravatar.cc/150?img=5" 
+              alt="Profile Avatar" 
+              style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} 
+            />
+            {/* Camera Icon Badge */}
+            <div style={{
+              position: 'absolute',
+              bottom: '0',
+              right: '0',
+              backgroundColor: '#6c25ff',
+              width: '24px',
+              height: '24px',
+              borderRadius: '50%',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              color: 'white',
+              fontSize: '12px'
+            }}>
+              📷
+            </div>
+          </div>
+          
+          <div>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }}>Marry Doe</h3>
+            <p style={{ margin: '4px 0 0', fontSize: '14px', color: '#7c7c7c' }}>Marry@Gmail.Com</p>
+          </div>
+        </div>
+
+        <p style={{ fontSize: '14px', color: '#4a4a4a', lineHeight: '1.6' }}>
+          Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut Labore Et Dolore Magna Aliquyam Erat, Sed Diam
+        </p>
+      </div>
+
+      {/* Dotted border area mapping to the design */}
+      <div style={{ borderTop: '1px dashed #d3d3d3', margin: '0 15px' }}></div>
+    </div>
+  );
+}
+
+export default Profile;
