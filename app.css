@@ -1,0 +1,107 @@
+npx create-react-app popx-app
+cd popx-app
+npm install react-router-dom
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #e5e5e5; /* Gray background for the webpage */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Mobile Screen Container */
+.mobile-container {
+  width: 375px;
+  height: 812px; /* Standard mobile height */
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 8px; /* Optional: smooth edges for the container */
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Reusable Typography */
+h1 {
+  font-size: 28px;
+  color: #1d2226;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.sub-text {
+  font-size: 14px;
+  color: #7c7c7c;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: opacity 0.2s ease;
+}
+
+.btn:active {
+  opacity: 0.8;
+}
+
+.btn-primary {
+  background-color: #6c25ff;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #cbc3e3;
+  color: #1d2226;
+}
+
+.btn-disabled {
+  background-color: #cbcbcb;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+/* Custom Floating Label Inputs */
+.input-fieldset {
+  border: 1px solid #d3d3d3;
+  border-radius: 6px;
+  padding: 0 10px;
+  margin-bottom: 20px;
+  background: transparent;
+}
+
+.input-fieldset legend {
+  color: #6c25ff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 4px;
+  margin-left: 5px;
+}
+
+.input-fieldset input {
+  width: 100%;
+  border: none;
+  padding: 10px 0 12px;
+  font-size: 14px;
+  outline: none;
+  background: transparent;
+  color: #1d2226;
+}
+
+.required {
+  color: red;
+}
